@@ -1,0 +1,10 @@
+build/
+.gradle/
+local.properties
+*.apk
+*.zip
+# assinatura: nunca enviar
+*.jks
+keystore.properties
+.env*
+!download/*.apk

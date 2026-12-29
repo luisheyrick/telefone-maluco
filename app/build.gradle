@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'app.telefonemaluco'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.telefonemaluco'
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+    }
+    // keystore.properties e o .jks ficam só no computador; sem eles o APK sai sem assinatura
+    def ks = new Properties()
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) {
+        ksFile.withInputStream { ks.load(it) }
+        signingConfigs {
+            local { storeFile rootProject.file(ks.storeFile); storePassword ks.storePassword; keyAlias ks.keyAlias; keyPassword ks.keyPassword }
+        }
+        buildTypes { release { signingConfig signingConfigs.local } }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+android.testOptions.unitTests.includeAndroidResources = true
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.13'
+}
